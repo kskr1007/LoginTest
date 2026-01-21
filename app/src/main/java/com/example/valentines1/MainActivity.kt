@@ -12,10 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
+    // button late initialization
     private lateinit var button: Button
-
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -25,8 +23,11 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        // initialize button
         button = findViewById<Button>(R.id.button)
+        // set listener
         button.setOnClickListener {
+            // toast
             Toast.makeText(this, "Inside button click", Toast.LENGTH_LONG).show()
         }
 
