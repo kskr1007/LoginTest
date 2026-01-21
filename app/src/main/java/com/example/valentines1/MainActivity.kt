@@ -6,16 +6,14 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-
 class MainActivity : AppCompatActivity() {
-    private lateinit var heart: ImageView
-    private lateinit var editText: EditText
     private lateinit var button: Button
-    private lateinit var message: TextView
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,17 +25,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        heart = findViewById(R.id.heart)
-        editText = findViewById(R.id.editText)
-        button = findViewById(R.id.button)
-        message = findViewById(R.id.message)
-
+        button = findViewById<Button>(R.id.button)
         button.setOnClickListener {
-            heart.visibility = View.VISIBLE
-            editText.visibility= View.INVISIBLE
-            message.visibility = View.VISIBLE
-            val person = editText.text.toString()
-            message.text = "Happy Valentines $person !!!"
+            Toast.makeText(this, "Inside button click", Toast.LENGTH_LONG).show()
+        }
+
         }
     }
-}
