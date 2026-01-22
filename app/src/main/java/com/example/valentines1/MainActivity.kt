@@ -27,9 +27,8 @@ class MainActivity : AppCompatActivity() {
         button = findViewById<Button>(R.id.button)
         // set listener
         button.setOnClickListener {
-            // toast
+            // toast, for quick message after login clicked
             Toast.makeText(this, "Inside button click", Toast.LENGTH_LONG).show()
         }
-
         }
     }
